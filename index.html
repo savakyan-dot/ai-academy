@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agents Academy — Безопасная работа с агентами</title>
+    <meta name="description"
+        content="Практический курс по безопасной работе с Antigravity и Claude Code. 20 уроков, 4 модуля.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- User Selection Modal -->
+    <div id="userModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-icon">🤖</div>
+            <h2>AI Agents Academy</h2>
+            <p class="modal-subtitle">Выберите ваш профиль</p>
+            <div id="userList" class="user-list"></div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="app" class="app hidden">
+        <!-- Sidebar -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">🤖 <span>AI Academy</span></div>
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+            </div>
+
+            <div class="user-badge" id="userBadge">
+                <div class="user-avatar" id="userAvatar">С</div>
+                <div class="user-info">
+                    <span class="user-name" id="userName">Сергей</span>
+                    <span class="user-progress" id="userProgress">0 / 20 уроков</span>
+                </div>
+            </div>
+
+            <div class="sidebar-modules" id="modulesList"></div>
+
+            <div class="sidebar-footer">
+                <button class="btn-switch-user" id="switchUser">Сменить профиль</button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content" id="mainContent">
+            <!-- Dashboard (default view) -->
+            <div id="dashboard" class="dashboard">
+                <div class="dashboard-header">
+                    <h1>Привет, <span id="dashName">Сергей</span>! 👋</h1>
+                    <p class="dash-subtitle">Практический курс по безопасной работе с AI-агентами</p>
+                </div>
+
+                <!-- Agent Intro Section -->
+                <div class="intro-section" id="introSection">
+                    <div class="intro-card">
+                        <div class="intro-header">
+                            <span class="intro-icon">💡</span>
+                            <h2>Что такое AI-агент и зачем этот курс?</h2>
+                            <button class="intro-toggle" id="introToggle" aria-label="Свернуть">▼</button>
+                        </div>
+                        <div class="intro-body" id="introBody">
+                            <p class="intro-lead">AI-агент — это <strong>ChatGPT, который умеет действовать</strong>.
+                                Обычный чат только отвечает текстом. Агент может читать ваши файлы, писать код,
+                                запускать программы и управлять проектами.</p>
+
+                            <div class="comparison-grid">
+                                <div class="compare-col compare-chat">
+                                    <div class="compare-header">
+                                        <span class="compare-icon">💬</span>
+                                        <h3>Обычный ChatGPT</h3>
+                                    </div>
+                                    <ul>
+                                        <li>Отвечает только текстом</li>
+                                        <li>Не видит ваши файлы</li>
+                                        <li>Копируете код вручную</li>
+                                        <li>Забывает контекст между сессиями</li>
+                                    </ul>
+                                    <div class="compare-example">
+                                        <div class="example-label">Пример:</div>
+                                        <div class="example-chat">
+                                            <div class="chat-msg user">Напиши функцию сортировки</div>
+                                            <div class="chat-msg ai">Вот код: <code>def sort()...</code></div>
+                                            <div class="chat-msg user">👆 Копирую, вставляю, проверяю...</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="compare-vs">VS</div>
+
+                                <div class="compare-col compare-agent">
+                                    <div class="compare-header">
+                                        <span class="compare-icon">🤖</span>
+                                        <h3>AI-агент</h3>
+                                    </div>
+                                    <ul>
+                                        <li>Читает и меняет ваши файлы</li>
+                                        <li>Запускает команды в терминале</li>
+                                        <li>Сам создаёт и редактирует код</li>
+                                        <li>Помнит проект между сессиями</li>
+                                    </ul>
+                                    <div class="compare-example">
+                                        <div class="example-label">Пример:</div>
+                                        <div class="example-chat">
+                                            <div class="chat-msg user">Добавь сортировку в utils.py</div>
+                                            <div class="chat-msg ai">✅ Прочитал файл → добавил функцию → запустил тесты
+                                                → всё работает</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="intro-agents-list">
+                                <h3>🔧 Какие агенты существуют:</h3>
+                                <div class="agents-chips">
+                                    <div class="agent-chip" style="--chip-color: #6366f1">
+                                        <strong>Antigravity</strong>
+                                        <span>работает в Cursor/VS Code</span>
+                                    </div>
+                                    <div class="agent-chip" style="--chip-color: #06b6d4">
+                                        <strong>Claude Code</strong>
+                                        <span>работает в терминале</span>
+                                    </div>
+                                    <div class="agent-chip" style="--chip-color: #10b981">
+                                        <strong>GitHub Copilot</strong>
+                                        <span>автодополнение + чат</span>
+                                    </div>
+                                    <div class="agent-chip" style="--chip-color: #f59e0b">
+                                        <strong>Cursor Agent</strong>
+                                        <span>встроен в Cursor IDE</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="intro-warning">
+                                <span>⚠️</span>
+                                <p><strong>Главный риск:</strong> агент делает действия в реальном мире. Он может
+                                    удалить файлы, установить пакеты, отправить данные. Поэтому важно научиться ими
+                                    управлять — для этого и нужен этот курс.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="progress-overview">
+                    <div class="progress-card">
+                        <div class="progress-ring" id="totalProgressRing">
+                            <svg viewBox="0 0 120 120">
+                                <circle class="ring-bg" cx="60" cy="60" r="54" />
+                                <circle class="ring-fill" cx="60" cy="60" r="54" id="progressCircle" />
+                            </svg>
+                            <div class="ring-text" id="progressPercent">0%</div>
+                        </div>
+                        <div class="progress-label">Общий прогресс</div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number" id="statCompleted">0</div>
+                            <div class="stat-label">Пройдено</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="statRemaining">20</div>
+                            <div class="stat-label">Осталось</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="statTime">~5ч</div>
+                            <div class="stat-label">Времени</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modules-overview" id="modulesOverview"></div>
+            </div>
+
+            <!-- Lesson View -->
+            <div id="lessonView" class="lesson-view hidden">
+                <div class="lesson-header">
+                    <button class="btn-back" id="btnBack">← Назад</button>
+                    <div class="lesson-meta">
+                        <span class="lesson-module" id="lessonModule">Модуль 1</span>
+                        <span class="lesson-number" id="lessonNumber">Урок 1.1</span>
+                    </div>
+                </div>
+                <div class="lesson-content" id="lessonContent"></div>
+                <div class="lesson-footer">
+                    <button class="btn-complete" id="btnComplete">✅ Урок пройден</button>
+                    <button class="btn-next" id="btnNext">Следующий урок →</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
