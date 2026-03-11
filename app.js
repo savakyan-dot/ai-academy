@@ -23,7 +23,7 @@ const LESSON_CONTENT = {
 
 // ===== CONFIG =====
 // Вставьте сюда URL вашего Google Apps Script (см. инструкцию в google_sheets_setup.md)
-const GOOGLE_SHEETS_URL = '';
+const GOOGLE_SHEETS_URL = 'https://script.google.com/macros/s/AKfycbzdr5o_JyPIrooH80s5-MieQT3Wdl96kjcyfdvd6BwEJLvoIPqo-RDAlwr8SO5L3ggNOw/exec';
 
 // ===== LESSON DATA =====
 const USERS = [
@@ -118,7 +118,7 @@ function toggleComplete(lessonId) {
 function reportProgress(lessonId) {
     if (!GOOGLE_SHEETS_URL) return; // URL не настроен — пропускаем
 
-    const user = USERS.find(u => u.id === currentUser);
+    const user = currentUser; // currentUser — уже объект пользователя
     const lesson = MODULES.flatMap(m => m.lessons.map(l => ({ ...l, module: m.title })))
         .find(l => l.id === lessonId);
     if (!user || !lesson) return;
